@@ -728,6 +728,21 @@ void OSPopup::onBack(CCObject*) {
 
 //I should specify that the following code for text alert popups specifically is robtop's code. im not using notification because i want to match the style of the existing text alert popups
 
+// setAlertPosition/setLabelColor have no iOS bindings
+static void styleAlert(TextAlertPopup* alert, CCPoint windowOffset, CCPoint pointOffset, ccColor3B color) {
+#ifdef GEODE_IS_IOS
+    auto winSize = CCDirector::get()->getWinSize();
+    alert->setPosition({
+        winSize.width * windowOffset.x + pointOffset.x + (0.5f - windowOffset.x) * alert->m_width,
+        winSize.height * windowOffset.y + pointOffset.y + (0.5f - windowOffset.y) * alert->m_height
+    });
+    if (alert->m_label) alert->m_label->setColor(color);
+#else
+    alert->setAlertPosition(windowOffset, pointOffset);
+    alert->setLabelColor(color);
+#endif
+}
+
 void onOSKeybind() {
     onionSkin->onionEnabled = !onionSkin->onionEnabled;
     onionSkin->toggler->toggle(onionSkin->onionEnabled);
@@ -738,11 +753,7 @@ void onOSKeybind() {
     
     auto alert = TextAlertPopup::create("Onion Skin: " + std::string(onionSkin->onionEnabled ? "On" : "Off"), 0.6f, 0.6f, 100, "chatFont.fnt");
 
-    alert->setAlertPosition( 
-        { 0.f, 1.f },
-        { 20.f, -20.f }
-    );
-    alert->setLabelColor({0, 255, 0});
+    styleAlert(alert, { 0.f, 1.f }, { 20.f, -20.f }, {0, 255, 0});
     alert->setZOrder(9999);
     EditorUI::get()->addChild(alert);
 }
@@ -756,11 +767,7 @@ void onPBKeybind() {
     
     auto alert = TextAlertPopup::create("Animation Playback: " + std::string(onionSkin->playbackEnabled ? "On" : "Off"), 0.6f, 0.6f, 100, "chatFont.fnt");
 
-    alert->setAlertPosition( 
-        { 0.f, 1.f },
-        { 20.f, -20.f }
-    );
-    alert->setLabelColor({0, 255, 0});
+    styleAlert(alert, { 0.f, 1.f }, { 20.f, -20.f }, {0, 255, 0});
     alert->setZOrder(9999);
     EditorUI::get()->addChild(alert);
 }
@@ -775,11 +782,7 @@ void onRPKeybind() {
     Mod::get()->setSettingValue<bool>("show-past", onionSkin->renderPast);
     auto alert = TextAlertPopup::create("Past Frames: " + std::string(onionSkin->renderPast ? "On" : "Off"), 0.6f, 0.6f, 100, "chatFont.fnt");
 
-    alert->setAlertPosition( 
-        { 0.f, 1.f },
-        { 20.f, -20.f }
-    );
-    alert->setLabelColor({0, 255, 0});
+    styleAlert(alert, { 0.f, 1.f }, { 20.f, -20.f }, {0, 255, 0});
     alert->setZOrder(9999);
     EditorUI::get()->addChild(alert);
 }
@@ -794,11 +797,7 @@ void onRFKeybind() {
     Mod::get()->setSettingValue<bool>("show-future", onionSkin->renderFuture);
     auto alert = TextAlertPopup::create("Future Frames: " + std::string(onionSkin->renderFuture ? "On" : "Off"), 0.6f, 0.6f, 100, "chatFont.fnt");
 
-    alert->setAlertPosition( 
-        { 0.f, 1.f },
-        { 20.f, -20.f }
-    );
-    alert->setLabelColor({0, 255, 0});
+    styleAlert(alert, { 0.f, 1.f }, { 20.f, -20.f }, {0, 255, 0});
     alert->setZOrder(9999);
     EditorUI::get()->addChild(alert);
 }
