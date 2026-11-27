@@ -72,8 +72,8 @@ bool OSPSettingEntry::init(CCNode* button, std::string labelText, std::string fo
     setPosition({0, 0});
     if (!labelText.empty()) {
         label = CCLabelBMFont::create(labelText.c_str(), font.c_str());
-        label->setScale(0.75);
-        label->setScale(190 / (label->getContentWidth()  / label->getScale()));
+        //label->setScale(0.75);
+        //label->setScale(190 / (label->getContentWidth()  / label->getScale()));
         label->setID("label");
         addChild(label);
     }

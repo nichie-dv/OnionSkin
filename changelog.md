@@ -1,3 +1,7 @@
+# 1.4.0
+- v6 Update
+- Doesn't use custom popup stuff anymore
+
 # v1.3.2
 - Toggler visibility fixes
 - Keybind leak fixed

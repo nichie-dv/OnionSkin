@@ -64,6 +64,8 @@ bool OSPopup::init() {
     
     
     this->setZOrder(100);
+
+    /*
     auto fadeLayer = CCSprite::create("square.png");
     fadeLayer->setScaleX(winSize.width / 2);
     fadeLayer->setScaleY(winSize.height / 2);
@@ -81,22 +83,27 @@ bool OSPopup::init() {
 
     fadeLayer->runAction(bgSeq);
     this->addChildAtPosition(fadeLayer, Anchor::Center);
+    */
+    
 
     this->m_mainLayer->setID("popup-base");
+    
+    /*
     this->m_mainLayer->setScale(0);
-
     auto ppScaleIn = CCScaleTo::create(0.5f, 1);
     auto eOut = CCEaseElasticOut::create(ppScaleIn, 0.6f);
 
-    /*
+    
     auto ppSeq = CCSequence::create(
         eOut,
         nullptr
     );
-    */
+    
     
 
     this->m_mainLayer->runAction(eOut);
+    */
+    
     this->m_mainLayer->setZOrder(5);
 
     //this->addChildAtPosition(popupBase, Anchor::Center);
@@ -113,11 +120,11 @@ bool OSPopup::init() {
     });
 
     
-    exitBtn->setAnchorPoint((ccp(0.5f, 0.5f)));
+    exitBtn->setAnchorPoint({0.5f, 0.5f});
     popupExitMenu->setContentWidth(this->m_bgSprite->getContentWidth() + (exitBtn->getContentWidth() / 2));
     popupExitMenu->setContentHeight(this->m_bgSprite->getContentHeight() + (exitBtn->getContentHeight() / 2));
     
-    popupExitMenu->addChildAtPosition(exitBtn, Anchor::TopLeft, ccp(15, -15));
+    popupExitMenu->addChildAtPosition(exitBtn, Anchor::TopLeft, {15, -15});
     
 
 
@@ -135,7 +142,7 @@ bool OSPopup::init() {
     {   
         auto itemNode = CCNode::create();
         itemNode->setContentSize({30, 30});
-        itemNode->setAnchorPoint({0.5, 0.5});  
+        itemNode->setAnchorPoint({0.5f, 0.5f});  
 
         auto toggleMenu = CCMenu::create();
         toggleMenu->setContentSize({30, 30});
@@ -204,7 +211,6 @@ bool OSPopup::init() {
         textMenu->setLayout(AxisLayout::create()->setAutoGrowAxis(true)->setGap(10));
 
         inputNodeF = TextInput::create(30, numToString<int>(frameRange[0]));
-        inputNodeF->setLabel("start");
         inputNodeF->setFilter("0123456789");
         inputNodeF->setCallback([this](const std::string& value){ 
             int val = numFromString<int>(value).unwrapOr(0);
@@ -214,7 +220,6 @@ bool OSPopup::init() {
         });
 
         inputNodeE = TextInput::create(30, numToString<int>(frameRange[1]));
-        inputNodeE->setLabel("end");
         inputNodeE->setFilter("0123456789");
         inputNodeE->setCallback([this](const std::string& value){ 
             int val = numFromString<int>(value).unwrapOr(PLAYBACK_END);
@@ -241,6 +246,14 @@ bool OSPopup::init() {
             menu_selector(OSPopup::onUseCurrent)
         );
 
+        auto addCaption = [](TextInput* input, const char* text) {
+            auto caption = CCLabelBMFont::create(text, "bigFont.fnt");
+            caption->setScale(0.35f);
+            input->addChildAtPosition(caption, Anchor::Top, {0, 7});
+        };
+        addCaption(inputNodeF, "start");
+        addCaption(inputNodeE, "end");
+
         textMenu->addChild(inputNodeF);
         textMenu->addChild(inputNodeE);
         textMenu->addChild(useCurrentButton);
@@ -250,8 +263,10 @@ bool OSPopup::init() {
 
         auto toggleLabel = CCLabelBMFont::create("playback range", "bigFont.fnt");
         toggleLabel->setScale(0.5);
-        itemNode->addChildAtPosition(toggleLabel, Anchor::Top, {toggleLabel->getContentWidth() / 2, 17});
+        itemNode->addChildAtPosition(toggleLabel, Anchor::Top, {toggleLabel->getContentWidth() / 2, 23});
         toggleLabel->setPositionX(toggleLabel->getContentWidth() / 4);
+
+        itemNode->setLayoutOptions(AxisLayoutOptions::create()->setNextGap(35));
         popupMainMenu->addChild(itemNode);
     }
 
@@ -677,8 +692,6 @@ bool OSPopup::init() {
     this->setKeypadEnabled(true);
     this->setTouchEnabled(true);
 
-    this->m_mainLayer->setPosition({winSize.width / 2, winSize.height / 2});
-
     return true;
 }
 
@@ -1040,9 +1053,7 @@ class $modify(myEditorUI, EditorUI) {
     void onOnionButton(CCObject* sender) {
         auto popup = OSPopup::create();
         onionSkin->settingsPopup = popup;
-        auto winSize = CCDirector::get()->getWinSize();
-        popup->setPosition({winSize.width / 2, winSize.height / 2});
-        this->addChild(popup);
+        popup->show();
     }
 
     
