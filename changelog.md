@@ -1,3 +1,6 @@
+# 1.4.1
+- Fixed lock layer button blocking layer up button
+
 # 1.4.0
 - v6 Update
 - Doesn't use custom popup stuff anymore

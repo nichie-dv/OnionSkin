@@ -1005,10 +1005,26 @@ class $modify(myEditorUI, EditorUI) {
 
             onionSkin->LayerToggle = CCMenuItemSpriteExtra::create(onionSkin->toggler, this, menu_selector(myEditorUI::onOnionButton));
 
+            float oldX = m_currentLayerLabel->getPositionX();
+
             //Add toggle button to layer menu
             this->m_uiItems->addObject(onionSkin->LayerToggle);
             layerMenu->addChild(onionSkin->LayerToggle);
             layerMenu->updateLayout();
+
+            //MOVE THE STUPID LOCK LAYER MENU OVER TOO!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+            float shift = m_currentLayerLabel->getPositionX() - oldX;
+            
+            if (auto lockLayerMenu = this->getChildByID("lock-layer-menu")) {
+                if (auto lockBtn = lockLayerMenu->getChildByID("lock-layer-button")) {
+                    lockBtn->setPositionX(lockBtn->getPositionX() + shift);
+                }
+            }
+
+            if (auto lockedSprite = this->getChildByID("layer-locked-sprite")) {
+                lockedSprite->setPositionX(lockedSprite->getPositionX() + shift);
+            }
+
 
             onionSkin->currentLayer = p0->m_currentLayer;
 
